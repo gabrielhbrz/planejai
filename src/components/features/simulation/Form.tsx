@@ -1,7 +1,9 @@
+import { StepProgress } from './Progress.tsx';
+
 export const SimulationForm = () => {
   return (
-    <div>
-      <h1>Simulation Form</h1>
-    </div>
+    <>
+      <StepProgress currentStep={1} totalSteps={6} />
+    </>
   );
 };
