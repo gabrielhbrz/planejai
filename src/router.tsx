@@ -1,6 +1,7 @@
 import { createBrowserRouter } from 'react-router-dom';
 import { RootLayout } from './components/layout/RootLayout.tsx';
 import { SimulationFormPage } from './pages/SimulationFormPage.tsx';
+import { SimulationResultPage } from './pages/SimulationResultPage.tsx';
 
 export const router = createBrowserRouter([
   {
@@ -12,7 +13,7 @@ export const router = createBrowserRouter([
       },
       {
         path: '/resultado',
-        element: <h1>Resultado da simulação</h1>,
+        element: <SimulationResultPage />,
       },
       {
         path: '/historico',
