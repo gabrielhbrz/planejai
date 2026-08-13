@@ -1,14 +1,29 @@
-import type { SimulationFormData } from '@/data/simulation.ts';
+import type { SimulationFormData, SimulationRecord } from '@/data/simulation.ts';
 
 const LOCAL_STORAGE_KEY = 'simulation-data';
 
 export const useSimulationStorage = () => {
   const saveFormData = (formData: SimulationFormData) => {
-    const storage = localStorage.getItem(LOCAL_STORAGE_KEY);
-    const saveData = storage ? (JSON.parse(storage) as SimulationFormData[]) : [];
+    const id = crypto.randomUUID();
+    const record: SimulationRecord = { ...formData, id };
 
-    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify([...saveData, formData]));
+    const storage = localStorage.getItem(LOCAL_STORAGE_KEY);
+    const saveData = storage ? (JSON.parse(storage) as SimulationRecord[]) : [];
+
+    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify([...saveData, record]));
+
+    return id;
   };
 
-  return { saveFormData };
+  const getFormData = (id: string): SimulationRecord | null => {
+    const storage = localStorage.getItem(LOCAL_STORAGE_KEY);
+    if (!storage) {
+      return null;
+    }
+
+    const saveData = JSON.parse(storage) as SimulationRecord[];
+    return saveData.find((record) => record.id === id) || null;
+  };
+
+  return { saveFormData, getFormData };
 };
