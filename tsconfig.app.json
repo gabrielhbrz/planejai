@@ -17,10 +17,9 @@
     "jsx": "react-jsx",
 
     /* Path alias */
-    "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"],
-      "@/src/*": ["src/*"]
+      "@/*": ["./src/*"],
+      "@/src/*": ["./src/*"]
     },
 
     /* Linting */
