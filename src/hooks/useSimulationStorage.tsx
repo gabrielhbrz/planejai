@@ -5,7 +5,7 @@ const LOCAL_STORAGE_KEY = 'simulation-data';
 export const useSimulationStorage = () => {
   const saveFormData = (formData: SimulationFormData) => {
     const id = crypto.randomUUID();
-    const record: SimulationRecord = { ...formData, id };
+    const record: SimulationRecord = { ...formData, id, createdAt: new Date().toISOString() };
 
     const storage = localStorage.getItem(LOCAL_STORAGE_KEY);
     const saveData = storage ? (JSON.parse(storage) as SimulationRecord[]) : [];
@@ -13,6 +13,16 @@ export const useSimulationStorage = () => {
     localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify([...saveData, record]));
 
     return id;
+  };
+
+  const getSimulations = (): SimulationRecord[] => {
+    const storage = localStorage.getItem(LOCAL_STORAGE_KEY);
+    return storage ? (JSON.parse(storage) as SimulationRecord[]) : [];
+  };
+
+  const deleteSimulation = (id: string) => {
+    const simulations = getSimulations().filter((record) => record.id !== id);
+    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(simulations));
   };
 
   const getFormData = (id: string): SimulationRecord | null => {
@@ -34,5 +44,5 @@ export const useSimulationStorage = () => {
     localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(updated));
   };
 
-  return { saveFormData, getFormData, updateSimulation };
+  return { saveFormData, getFormData, updateSimulation, getSimulations, deleteSimulation };
 };
